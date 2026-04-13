@@ -50,5 +50,6 @@ app.UseAuthorization();
 app.UseTenantContext();
 
 app.MapAuthEndpoints();
+app.MapAppointmentEndpoints();
 
 app.Run();
