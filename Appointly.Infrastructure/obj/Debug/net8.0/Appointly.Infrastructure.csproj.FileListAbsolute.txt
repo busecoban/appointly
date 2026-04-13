@@ -1,0 +1,17 @@
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/bin/Debug/net8.0/Appointly.Infrastructure.deps.json
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/bin/Debug/net8.0/Appointly.Infrastructure.dll
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/bin/Debug/net8.0/Appointly.Infrastructure.pdb
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/bin/Debug/net8.0/Appointly.Application.dll
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/bin/Debug/net8.0/Appointly.Domain.dll
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/bin/Debug/net8.0/Appointly.Domain.pdb
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/bin/Debug/net8.0/Appointly.Application.pdb
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/obj/Debug/net8.0/Appointly.Infrastructure.csproj.AssemblyReference.cache
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/obj/Debug/net8.0/Appointly.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/obj/Debug/net8.0/Appointly.Infrastructure.AssemblyInfoInputs.cache
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/obj/Debug/net8.0/Appointly.Infrastructure.AssemblyInfo.cs
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/obj/Debug/net8.0/Appointly.Infrastructure.csproj.CoreCompileInputs.cache
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/obj/Debug/net8.0/Appointl.5A4B832B.Up2Date
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/obj/Debug/net8.0/Appointly.Infrastructure.dll
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/obj/Debug/net8.0/refint/Appointly.Infrastructure.dll
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/obj/Debug/net8.0/Appointly.Infrastructure.pdb
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/obj/Debug/net8.0/ref/Appointly.Infrastructure.dll

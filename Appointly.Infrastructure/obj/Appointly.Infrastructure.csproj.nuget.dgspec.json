@@ -1,0 +1,193 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/Appointly.Infrastructure.csproj": {}
+  },
+  "projects": {
+    "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Application/Appointly.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Application/Appointly.Application.csproj",
+        "projectName": "Appointly.Application",
+        "projectPath": "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Application/Appointly.Application.csproj",
+        "packagesPath": "/Users/busecoban/.nuget/packages/",
+        "outputPath": "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/busecoban/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/Appointly.Domain.csproj": {
+                "projectPath": "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/Appointly.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.407/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/Appointly.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/Appointly.Domain.csproj",
+        "projectName": "Appointly.Domain",
+        "projectPath": "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/Appointly.Domain.csproj",
+        "packagesPath": "/Users/busecoban/.nuget/packages/",
+        "outputPath": "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/busecoban/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.407/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/Appointly.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/Appointly.Infrastructure.csproj",
+        "projectName": "Appointly.Infrastructure",
+        "projectPath": "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/Appointly.Infrastructure.csproj",
+        "packagesPath": "/Users/busecoban/.nuget/packages/",
+        "outputPath": "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Infrastructure/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/busecoban/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Application/Appointly.Application.csproj": {
+                "projectPath": "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Application/Appointly.Application.csproj"
+              },
+              "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/Appointly.Domain.csproj": {
+                "projectPath": "/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/Appointly.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.407/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "Appointly.Infrastructure/1.0.0": {
+        "dependencies": {
+          "Appointly.Application": "1.0.0",
+          "Appointly.Domain": "1.0.0"
+        },
+        "runtime": {
+          "Appointly.Infrastructure.dll": {}
+        }
+      },
+      "Appointly.Application/1.0.0": {
+        "dependencies": {
+          "Appointly.Domain": "1.0.0"
+        },
+        "runtime": {
+          "Appointly.Application.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "Appointly.Domain/1.0.0": {
+        "runtime": {
+          "Appointly.Domain.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Appointly.Infrastructure/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Appointly.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Appointly.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

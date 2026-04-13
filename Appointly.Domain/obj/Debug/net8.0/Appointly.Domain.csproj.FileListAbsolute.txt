@@ -1,0 +1,11 @@
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/bin/Debug/net8.0/Appointly.Domain.deps.json
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/bin/Debug/net8.0/Appointly.Domain.dll
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/bin/Debug/net8.0/Appointly.Domain.pdb
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/obj/Debug/net8.0/Appointly.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/obj/Debug/net8.0/Appointly.Domain.AssemblyInfoInputs.cache
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/obj/Debug/net8.0/Appointly.Domain.AssemblyInfo.cs
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/obj/Debug/net8.0/Appointly.Domain.csproj.CoreCompileInputs.cache
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/obj/Debug/net8.0/Appointly.Domain.dll
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/obj/Debug/net8.0/refint/Appointly.Domain.dll
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/obj/Debug/net8.0/Appointly.Domain.pdb
+/Users/busecoban/Desktop/Buse Projects/appointly/Appointly.Domain/obj/Debug/net8.0/ref/Appointly.Domain.dll
