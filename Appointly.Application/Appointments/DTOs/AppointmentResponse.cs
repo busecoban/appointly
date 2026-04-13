@@ -5,7 +5,7 @@ namespace Appointly.Application.Appointments.DTOs;
 public sealed record AppointmentResponse(
     Guid Id,
     Guid TenantId,
-    Guid ServiceId,
+    Guid? ServiceId,
     Guid? StaffUserId,
     string ClientName,
     string ClientEmail,

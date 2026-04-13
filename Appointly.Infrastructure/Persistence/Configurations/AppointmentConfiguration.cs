@@ -15,8 +15,7 @@ public sealed class AppointmentConfiguration : IEntityTypeConfiguration<Appointm
         builder.Property(a => a.TenantId)
             .IsRequired();
 
-        builder.Property(a => a.ServiceId)
-            .IsRequired();
+        builder.Property(a => a.ServiceId);
 
         builder.Property(a => a.StaffUserId);
 
@@ -54,7 +53,7 @@ public sealed class AppointmentConfiguration : IEntityTypeConfiguration<Appointm
         builder.HasOne<Service>()
             .WithMany()
             .HasForeignKey(a => a.ServiceId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.SetNull);
 
         builder.HasOne<User>()
             .WithMany()

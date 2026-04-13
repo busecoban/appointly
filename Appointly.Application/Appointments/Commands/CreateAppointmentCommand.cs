@@ -1,7 +1,7 @@
 namespace Appointly.Application.Appointments.Commands;
 
 public sealed record CreateAppointmentCommand(
-    Guid ServiceId,
+    Guid? ServiceId,
     string ClientName,
     string ClientEmail,
     DateTime StartTime,

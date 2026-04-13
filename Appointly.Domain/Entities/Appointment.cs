@@ -12,7 +12,7 @@ public enum AppointmentStatus
 public sealed class Appointment : BaseEntity
 {
     public Guid TenantId { get; private set; }
-    public Guid ServiceId { get; private set; }
+    public Guid? ServiceId { get; private set; }
     public Guid? StaffUserId { get; private set; }
 
     public string ClientName { get; private set; }
@@ -33,7 +33,7 @@ public sealed class Appointment : BaseEntity
 
     public Appointment(
         Guid tenantId,
-        Guid serviceId,
+        Guid? serviceId,
         string clientName,
         string clientEmail,
         DateTime startTime,

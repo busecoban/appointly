@@ -52,7 +52,7 @@ namespace Appointly.Infrastructure.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("character varying(2000)");
 
-                    b.Property<Guid>("ServiceId")
+                    b.Property<Guid?>("ServiceId")
                         .HasColumnType("uuid");
 
                     b.Property<Guid?>("StaffUserId")
@@ -216,8 +216,7 @@ namespace Appointly.Infrastructure.Migrations
                     b.HasOne("Appointly.Domain.Entities.Service", null)
                         .WithMany()
                         .HasForeignKey("ServiceId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Appointly.Domain.Entities.User", null)
                         .WithMany()
