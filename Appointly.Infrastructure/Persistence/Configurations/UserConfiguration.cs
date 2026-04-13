@@ -30,6 +30,10 @@ public sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.HasIndex(u => new { u.TenantId, u.Email })
             .IsUnique();
 
+        builder.Property(u => u.PasswordHash)
+            .IsRequired()
+            .HasMaxLength(256);
+
         builder.Property(u => u.Role)
             .IsRequired()
             .HasConversion<string>()
