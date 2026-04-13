@@ -1,4 +1,5 @@
 using Appointly.API.Endpoints;
+using Appointly.API.Middleware;
 using Appointly.Infrastructure.Extensions;
 using Microsoft.OpenApi.Models;
 
@@ -46,6 +47,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseTenantContext();
 
 app.MapAuthEndpoints();
 

@@ -1,7 +1,9 @@
 using System.Text;
 using Appointly.Application.Appointments;
 using Appointly.Application.Auth;
+using Appointly.Application.Common.Interfaces;
 using Appointly.Infrastructure.Auth;
+using Appointly.Infrastructure.Multitenancy;
 using Appointly.Infrastructure.Persistence;
 using Appointly.Infrastructure.Persistence.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -28,6 +30,9 @@ public static class InfrastructureServiceExtensions
 
         var jwtSettings = configuration.GetSection(JwtSettings.SectionName).Get<JwtSettings>()
             ?? throw new InvalidOperationException("JWT settings are not configured.");
+
+        services.AddScoped<TenantContext>();
+        services.AddScoped<ITenantContext>(sp => sp.GetRequiredService<TenantContext>());
 
         services.AddScoped<IAppointmentRepository, AppointmentRepository>();
 
