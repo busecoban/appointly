@@ -13,6 +13,7 @@ export function useAuth() {
     try {
       const response = await authService.login({ email, password });
       localStorage.setItem('token', response.token);
+      localStorage.setItem('tenantName', response.tenantName);
       navigate('/dashboard');
     } catch {
       setError('Invalid email or password.');
@@ -33,6 +34,7 @@ export function useAuth() {
     try {
       const response = await authService.register(data);
       localStorage.setItem('token', response.token);
+      localStorage.setItem('tenantName', response.tenantName);
       navigate('/dashboard');
     } catch {
       setError('Registration failed. Email may already be in use.');
@@ -43,6 +45,7 @@ export function useAuth() {
 
   const logout = () => {
     localStorage.removeItem('token');
+    localStorage.removeItem('tenantName');
     navigate('/login');
   };
 

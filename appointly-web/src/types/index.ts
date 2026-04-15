@@ -5,6 +5,7 @@ export interface AuthResponse {
   tenantId: string;
   role: string;
   email: string;
+  tenantName: string;
 }
 
 export interface Appointment {
