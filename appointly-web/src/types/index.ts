@@ -36,6 +36,11 @@ export interface PublicService {
 export interface PublicTenant {
   name: string;
   slug: string;
+  tagline: string | null;
+  contactEmail: string | null;
+  phone: string | null;
+  address: string | null;
+  workingHours: string | null;
   services: PublicService[];
 }
 

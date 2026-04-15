@@ -37,7 +37,15 @@ public static class PublicEndpoints
                     s.Id, s.Name, s.Description, s.DurationMinutes, s.Price))
                 .ToList();
 
-            return Results.Ok(new PublicTenantResponse(tenant.Name, tenant.Slug, services));
+            return Results.Ok(new PublicTenantResponse(
+                tenant.Name,
+                tenant.Slug,
+                tenant.Tagline,
+                tenant.ContactEmail,
+                tenant.Phone,
+                tenant.Address,
+                tenant.WorkingHours,
+                services));
         })
         .WithName("GetPublicTenant")
         .WithSummary("Get tenant info and active services by slug")
