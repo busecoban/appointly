@@ -24,6 +24,22 @@ export interface Appointment {
   updatedAt: string;
 }
 
+// ─── Public API types ─────────────────────────────────────────────────────────
+export interface PublicService {
+  id: string;
+  name: string;
+  description: string | null;
+  durationMinutes: number;
+  price: number;
+}
+
+export interface PublicTenant {
+  name: string;
+  slug: string;
+  services: PublicService[];
+}
+
+// ─── Appointment creation ─────────────────────────────────────────────────────
 export interface CreateAppointmentRequest {
   serviceId?: string;
   clientName: string;
