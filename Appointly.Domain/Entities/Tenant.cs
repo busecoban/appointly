@@ -4,7 +4,11 @@ public sealed class Tenant : BaseEntity
 {
     public string Name { get; private set; }
     public string Slug { get; private set; }
+    public string? Tagline { get; private set; }
     public string? ContactEmail { get; private set; }
+    public string? Phone { get; private set; }
+    public string? Address { get; private set; }
+    public string? WorkingHours { get; private set; }
     public bool IsActive { get; private set; }
 
     private readonly List<User> _users = [];
@@ -27,10 +31,20 @@ public sealed class Tenant : BaseEntity
         IsActive = true;
     }
 
-    public void Update(string name, string? contactEmail)
+    public void Update(
+        string name,
+        string? tagline,
+        string? contactEmail,
+        string? phone,
+        string? address,
+        string? workingHours)
     {
         Name = name;
+        Tagline = tagline;
         ContactEmail = contactEmail;
+        Phone = phone;
+        Address = address;
+        WorkingHours = workingHours;
         SetUpdatedAt();
     }
 

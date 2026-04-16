@@ -1,6 +1,7 @@
 using System.Text;
 using Appointly.Application.Appointments;
 using Appointly.Application.Auth;
+using Appointly.Application.Services;
 using Appointly.Application.Common.Interfaces;
 using Appointly.Infrastructure.Auth;
 using Appointly.Infrastructure.Multitenancy;
@@ -35,6 +36,7 @@ public static class InfrastructureServiceExtensions
         services.AddScoped<ITenantContext>(sp => sp.GetRequiredService<TenantContext>());
 
         services.AddScoped<IAppointmentRepository, AppointmentRepository>();
+        services.AddScoped<IServiceRepository, ServiceRepository>();
 
         services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));
         services.AddScoped<IAuthService, AuthService>();

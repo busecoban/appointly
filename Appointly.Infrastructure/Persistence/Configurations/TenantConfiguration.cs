@@ -23,8 +23,20 @@ public sealed class TenantConfiguration : IEntityTypeConfiguration<Tenant>
         builder.HasIndex(t => t.Slug)
             .IsUnique();
 
+        builder.Property(t => t.Tagline)
+            .HasMaxLength(300);
+
         builder.Property(t => t.ContactEmail)
             .HasMaxLength(256);
+
+        builder.Property(t => t.Phone)
+            .HasMaxLength(50);
+
+        builder.Property(t => t.Address)
+            .HasMaxLength(500);
+
+        builder.Property(t => t.WorkingHours)
+            .HasMaxLength(500);
 
         builder.Property(t => t.IsActive)
             .IsRequired();
