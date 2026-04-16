@@ -1,57 +1,13 @@
 import { useState } from 'react';
-import type { Appointment } from '../../types';
+import type { Appointment, AdminService } from '../../types';
 import { useAppointments } from '../../hooks/useAppointments';
+import { useServices } from '../../hooks/useServices';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { CreateAppointmentModal } from '../../components/CreateAppointmentModal';
+import { CreateServiceModal } from '../../components/CreateServiceModal';
 import { getTenantNameFromJwt } from '../../lib/jwt';
-
-// ─── Types ────────────────────────────────────────────────────────────────────
-interface Service {
-  id: number;
-  name: string;
-  duration: string;
-  price: string;
-  icon: string;
-  description: string;
-}
-
-// ─── Mock services (no backend endpoint yet) ─────────────────────────────────
-const SERVICES: Service[] = [
-  {
-    id: 1,
-    name: 'General Consultation',
-    duration: '30 min',
-    price: '$60',
-    icon: '🩺',
-    description: 'Comprehensive health assessment with our experienced practitioners.',
-  },
-  {
-    id: 2,
-    name: 'Follow-up Visit',
-    duration: '20 min',
-    price: '$40',
-    icon: '📋',
-    description: 'Quick check-in to review progress and adjust your care plan.',
-  },
-  {
-    id: 3,
-    name: 'Specialist Referral',
-    duration: '45 min',
-    price: '$90',
-    icon: '🔬',
-    description: 'In-depth evaluation and referral to the right specialist.',
-  },
-  {
-    id: 4,
-    name: 'Annual Check-up',
-    duration: '60 min',
-    price: '$120',
-    icon: '❤️',
-    description: 'Full yearly wellness exam to keep you at your best.',
-  },
-];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 function formatDateTime(iso: string): string {
@@ -61,22 +17,38 @@ function formatDateTime(iso: string): string {
   }).format(new Date(iso));
 }
 
+function formatPrice(price: number): string {
+  return price === 0 ? 'Free' : `$${price % 1 === 0 ? price : price.toFixed(2)}`;
+}
+
+// Map AdminService to the shape CreateAppointmentModal expects
+function toModalService(svc: AdminService) {
+  return {
+    id: svc.id,
+    name: svc.name,
+    duration: `${svc.durationMinutes} min`,
+    price: formatPrice(svc.price),
+  };
+}
+
 // ─── Component ────────────────────────────────────────────────────────────────
 export default function AdminDashboardPage() {
   const tenantName = getTenantNameFromJwt();
-  const { appointments, loading, error, create, confirm, cancel } = useAppointments();
+  const { appointments, loading: apptLoading, error: apptError, create, confirm, cancel } = useAppointments();
+  const { services, loading: svcLoading, error: svcError, create: createService, remove: removeService } = useServices();
 
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState<Service | null>(null);
+  const [apptModalOpen, setApptModalOpen] = useState(false);
+  const [svcModalOpen, setSvcModalOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState<AdminService | null>(null);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
 
-  const openModal = (service?: Service) => {
-    setSelectedService(service ?? null);
-    setModalOpen(true);
+  const openApptModal = (svc?: AdminService) => {
+    setSelectedService(svc ?? null);
+    setApptModalOpen(true);
   };
 
-  const closeModal = () => {
-    setModalOpen(false);
+  const closeApptModal = () => {
+    setApptModalOpen(false);
     setSelectedService(null);
   };
 
@@ -88,6 +60,11 @@ export default function AdminDashboardPage() {
   const handleCancel = async (id: string) => {
     setActionLoading(id + '-cancel');
     try { await cancel(id); } finally { setActionLoading(null); }
+  };
+
+  const handleDeleteService = async (id: string) => {
+    setActionLoading(id + '-delete');
+    try { await removeService(id); } finally { setActionLoading(null); }
   };
 
   const handleLogout = () => {
@@ -133,7 +110,7 @@ export default function AdminDashboardPage() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Button size="sm" onClick={() => openModal()}>
+            <Button size="sm" onClick={() => openApptModal()}>
               + New
             </Button>
             <Button variant="secondary" size="sm" onClick={handleLogout}>
@@ -162,7 +139,7 @@ export default function AdminDashboardPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               size="lg"
-              onClick={() => openModal()}
+              onClick={() => openApptModal()}
               className="bg-white !text-indigo-700 hover:!bg-indigo-50 shadow-xl shadow-indigo-900/30 font-semibold"
             >
               Book an Appointment
@@ -192,42 +169,61 @@ export default function AdminDashboardPage() {
 
         {/* ── Services ───────────────────────────────────────────────────────── */}
         <section id="services" className="scroll-mt-20">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-3">
-              Our Services
-            </h2>
-            <p className="text-gray-500 dark:text-gray-400 text-lg max-w-xl mx-auto">
-              Professional care tailored to your needs. Choose a service and book in seconds.
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div className="text-center sm:text-left">
+              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-3">
+                Our Services
+              </h2>
+              <p className="text-gray-500 dark:text-gray-400 text-lg max-w-xl">
+                Professional care tailored to your needs. Choose a service and book in seconds.
+              </p>
+            </div>
+            <Button onClick={() => setSvcModalOpen(true)} className="flex-shrink-0">
+              + Add Service
+            </Button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SERVICES.map((svc) => (
-              <Card
-                key={svc.id}
-                className="flex flex-col hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 cursor-pointer group"
-              >
-                <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 flex items-center justify-center text-2xl mb-4">
-                  {svc.icon}
-                </div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                  {svc.name}
-                </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-4 flex-1 leading-relaxed">
-                  {svc.description}
-                </p>
-                <div className="border-t border-gray-100 dark:border-gray-700 pt-4 mt-auto flex items-center justify-between">
-                  <div>
-                    <p className="text-lg font-bold text-indigo-600 dark:text-indigo-400">{svc.price}</p>
-                    <p className="text-xs text-gray-400 dark:text-gray-500">{svc.duration}</p>
-                  </div>
-                  <Button size="sm" onClick={() => openModal(svc)}>
-                    Book
-                  </Button>
-                </div>
-              </Card>
-            ))}
-          </div>
+          {svcError && (
+            <div className="p-4 mb-6 rounded-xl bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300 text-sm flex items-center gap-3">
+              <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              {svcError}
+            </div>
+          )}
+
+          {svcLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[1, 2, 3, 4].map((n) => (
+                <div key={n} className="h-52 rounded-2xl bg-gray-200 dark:bg-gray-800 animate-pulse" />
+              ))}
+            </div>
+          ) : services.length === 0 ? (
+            <Card className="text-center py-20">
+              <div className="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center mx-auto mb-5 text-3xl">
+                🛠️
+              </div>
+              <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">
+                No services yet
+              </h3>
+              <p className="text-gray-400 dark:text-gray-500 mb-8 text-sm max-w-xs mx-auto">
+                Add your first service so clients can book appointments.
+              </p>
+              <Button onClick={() => setSvcModalOpen(true)}>Add Service</Button>
+            </Card>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {services.map((svc) => (
+                <ServiceCard
+                  key={svc.id}
+                  service={svc}
+                  deleteLoading={actionLoading === svc.id + '-delete'}
+                  onBook={() => openApptModal(svc)}
+                  onDelete={() => handleDeleteService(svc.id)}
+                />
+              ))}
+            </div>
+          )}
         </section>
 
         {/* ── Appointments ───────────────────────────────────────────────────── */}
@@ -241,19 +237,19 @@ export default function AdminDashboardPage() {
                 Manage all incoming bookings
               </p>
             </div>
-            <Button onClick={() => openModal()}>+ New Appointment</Button>
+            <Button onClick={() => openApptModal()}>+ New Appointment</Button>
           </div>
 
-          {error && (
+          {apptError && (
             <div className="p-4 mb-6 rounded-xl bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300 text-sm flex items-center gap-3">
               <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              {error}
+              {apptError}
             </div>
           )}
 
-          {loading ? (
+          {apptLoading ? (
             <div className="space-y-3">
               {[1, 2, 3].map((n) => (
                 <div key={n} className="h-24 rounded-xl bg-gray-200 dark:bg-gray-800 animate-pulse" />
@@ -270,7 +266,7 @@ export default function AdminDashboardPage() {
               <p className="text-gray-400 dark:text-gray-500 mb-8 text-sm max-w-xs mx-auto">
                 New bookings from your public page will appear here.
               </p>
-              <Button onClick={() => openModal()}>Add Appointment</Button>
+              <Button onClick={() => openApptModal()}>Add Appointment</Button>
             </Card>
           ) : (
             <div className="space-y-6">
@@ -340,12 +336,76 @@ export default function AdminDashboardPage() {
       </footer>
 
       <CreateAppointmentModal
-        isOpen={modalOpen}
-        onClose={closeModal}
+        isOpen={apptModalOpen}
+        onClose={closeApptModal}
         onCreate={create}
-        selectedService={selectedService}
+        selectedService={selectedService ? toModalService(selectedService) : null}
+      />
+
+      <CreateServiceModal
+        isOpen={svcModalOpen}
+        onClose={() => setSvcModalOpen(false)}
+        onCreate={createService}
       />
     </div>
+  );
+}
+
+// ─── ServiceCard ──────────────────────────────────────────────────────────────
+interface ServiceCardProps {
+  service: AdminService;
+  deleteLoading: boolean;
+  onBook: () => void;
+  onDelete: () => void;
+}
+
+function ServiceCard({ service, deleteLoading, onBook, onDelete }: ServiceCardProps) {
+  return (
+    <Card className="flex flex-col hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group">
+      <div className="flex items-start justify-between mb-4">
+        <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 flex items-center justify-center flex-shrink-0">
+          <svg className="w-6 h-6 text-indigo-500 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+        </div>
+        <button
+          onClick={onDelete}
+          disabled={deleteLoading}
+          className="text-gray-300 dark:text-gray-600 hover:text-red-500 dark:hover:text-red-400 transition-colors disabled:opacity-40 p-1 -mr-1 -mt-1"
+          aria-label="Delete service"
+        >
+          {deleteLoading ? (
+            <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+            </svg>
+          ) : (
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          )}
+        </button>
+      </div>
+
+      <h3 className="font-semibold text-gray-900 dark:text-white mb-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+        {service.name}
+      </h3>
+      <p className="text-sm text-gray-500 dark:text-gray-400 mb-4 flex-1 leading-relaxed line-clamp-2">
+        {service.description ?? 'No description provided.'}
+      </p>
+
+      <div className="border-t border-gray-100 dark:border-gray-700 pt-4 mt-auto flex items-center justify-between">
+        <div>
+          <p className="text-lg font-bold text-indigo-600 dark:text-indigo-400">
+            {formatPrice(service.price)}
+          </p>
+          <p className="text-xs text-gray-400 dark:text-gray-500">{service.durationMinutes} min</p>
+        </div>
+        <Button size="sm" onClick={onBook}>
+          Book
+        </Button>
+      </div>
+    </Card>
   );
 }
 

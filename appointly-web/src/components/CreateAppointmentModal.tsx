@@ -5,11 +5,11 @@ import { Button } from './ui/Button';
 import type { CreateAppointmentRequest } from '../types';
 
 interface Service {
-  id: number;
+  id: string | number;
   name: string;
   duration: string;
   price: string;
-  icon: string;
+  icon?: string;
 }
 
 interface Props {
@@ -96,7 +96,7 @@ export function CreateAppointmentModal({ isOpen, onClose, onCreate, selectedServ
         {/* Selected service chip */}
         {selectedService && (
           <div className="flex items-center gap-3 p-3 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-200 dark:border-indigo-700">
-            <span className="text-2xl">{selectedService.icon}</span>
+            {selectedService.icon && <span className="text-2xl">{selectedService.icon}</span>}
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-indigo-700 dark:text-indigo-300 truncate">
                 {selectedService.name}
