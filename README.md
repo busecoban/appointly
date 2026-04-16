@@ -314,7 +314,6 @@ npm run dev
 | 🔲 | Tenant profile editor (logo, tagline, contact info, working hours) |
 | 🔲 | Staff management and appointment assignment |
 | 🔲 | Calendar view for appointments |
-| 🔲 | Online payments (Stripe integration) |
 | 🔲 | Rescheduling flow (client self-service) |
 | 🔲 | Analytics dashboard (booking trends, revenue) |
 | 🔲 | iOS and Android apps (React Native) |
