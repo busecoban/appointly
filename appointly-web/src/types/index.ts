@@ -24,6 +24,23 @@ export interface Appointment {
   updatedAt: string;
 }
 
+// ─── Admin service types ──────────────────────────────────────────────────────
+export interface AdminService {
+  id: string;
+  name: string;
+  description: string | null;
+  durationMinutes: number;
+  price: number;
+  isActive: boolean;
+}
+
+export interface CreateServiceRequest {
+  name: string;
+  description?: string;
+  durationMinutes: number;
+  price: number;
+}
+
 // ─── Public API types ─────────────────────────────────────────────────────────
 export interface PublicService {
   id: string;

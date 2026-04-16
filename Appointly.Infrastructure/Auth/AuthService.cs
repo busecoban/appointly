@@ -42,8 +42,8 @@ public sealed class AuthService : IAuthService
 
         await _context.SaveChangesAsync(cancellationToken);
 
-        var (token, expiresAt) = GenerateToken(user);
-        return new AuthResponse(token, expiresAt, user.Id, tenant.Id, user.Role.ToString(), user.Email);
+        var (token, expiresAt) = GenerateToken(user, tenant.Name);
+        return new AuthResponse(token, expiresAt, user.Id, tenant.Id, user.Role.ToString(), user.Email, tenant.Name);
     }
 
     public async Task<AuthResponse> LoginAsync(LoginRequest request, CancellationToken cancellationToken = default)
@@ -56,11 +56,14 @@ public sealed class AuthService : IAuthService
         if (user is null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
             throw new UnauthorizedAccessException("Invalid email or password.");
 
-        var (token, expiresAt) = GenerateToken(user);
-        return new AuthResponse(token, expiresAt, user.Id, user.TenantId, user.Role.ToString(), user.Email);
+        var tenant = await _context.Tenants.FindAsync([user.TenantId], cancellationToken);
+        var tenantName = tenant?.Name ?? string.Empty;
+
+        var (token, expiresAt) = GenerateToken(user, tenantName);
+        return new AuthResponse(token, expiresAt, user.Id, user.TenantId, user.Role.ToString(), user.Email, tenantName);
     }
 
-    private (string Token, DateTime ExpiresAt) GenerateToken(User user)
+    private (string Token, DateTime ExpiresAt) GenerateToken(User user, string tenantName)
     {
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Secret));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
@@ -72,7 +75,8 @@ public sealed class AuthService : IAuthService
             new Claim(JwtRegisteredClaimNames.Email, user.Email),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new Claim("role", user.Role.ToString()),
-            new Claim("tenant_id", user.TenantId.ToString())
+            new Claim("tenant_id", user.TenantId.ToString()),
+            new Claim("tenant_name", tenantName)
         };
 
         var token = new JwtSecurityToken(

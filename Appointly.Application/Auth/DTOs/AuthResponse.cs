@@ -6,4 +6,5 @@ public sealed record AuthResponse(
     Guid UserId,
     Guid TenantId,
     string Role,
-    string Email);
+    string Email,
+    string TenantName);

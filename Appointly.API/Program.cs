@@ -63,6 +63,7 @@ app.UseTenantContext();
 
 app.MapAuthEndpoints();
 app.MapAppointmentEndpoints();
+app.MapServiceEndpoints();
 app.MapPublicEndpoints();
 
 app.Run();
